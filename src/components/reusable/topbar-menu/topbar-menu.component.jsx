@@ -15,7 +15,7 @@ export default function TopbarMenu() {
                 <img src={Logo} alt="Logo Antidea" className={Styles.logo} />
             </Link>
             <ul>
-                <li onClick={() => handleNavigate("chi-siamo")}>Chi siamo</li>
+                <li onClick={() => navigate("/chi-siamo")}>Chi siamo</li>
                 <li onClick={() => handleNavigate("progetti")}>Progetti</li>
                 <li onClick={() => handleNavigate("blog")}>Blog</li>
             </ul>

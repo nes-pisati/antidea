@@ -4,7 +4,6 @@ import Container from "../reusable/container/container";
 import TextComponent from "../reusable/text-component/text-component";
 import Gradient from "../reusable/gradient/gradient-component";
 import Projects from "./projects/projects";
-import ChiSiamo from "../reusable/chi-siamo/chi-siamo-component";
 import Footer from "../reusable/footer/footer-component";
 import ArticleCard from "../reusable/article-card/article-card.component";
 import ArticleList from "../reusable/article-list/article-list-component";
@@ -24,7 +23,6 @@ export default function HomepageComponent() {
         return () => observer.disconnect();
     }, []);
 
-    const chiSiamoRef = useRef(null);
     const progettiRef = useRef(null);
     const blogRef = useRef(null);
 
@@ -34,7 +32,6 @@ export default function HomepageComponent() {
         if (location.state?.scrollTo) {
             const section = location.state.scrollTo;
             const refMap = {
-                "chi-siamo": chiSiamoRef,
                 "progetti": progettiRef,
                 "blog": blogRef,
             };
@@ -58,20 +55,6 @@ export default function HomepageComponent() {
             </Container>
             <Container ref={progettiRef} title={"Progetti"}>
                 <Projects />
-            </Container>
-            <Container ref={chiSiamoRef} title={"Chi siamo"}>
-                <p> Ant°dea è un collettivo indipendente di documentaristi composto da fotografi e videomaker professionisti,
-                    nato con l’obiettivo di raccontare storie di valore in Italia e nel mondo.
-                    Attraverso il linguaggio del documentario, della fotografia e della narrazione visiva, il collettivo promuove
-                    consapevolezza e conoscenza, contrastando pregiudizi e convenzioni culturali e sociali.
-                    <br></br><br></br>Nel corso degli anni Ant°dea ha sviluppato progetti in diversi contesti internazionali, tra cui Italia,
-                    Olanda, Danimarca, Turchia, Siria, Bangladesh e numerosi Paesi africani, dando voce a realtà spesso poco
-                    raccontate e favorendo uno sguardo autentico e partecipato sul presente.</p>
-                    <div style={{ marginTop: "70px" }}>
-                        <ChiSiamo name={"Chiara Venegoni"} jobtitle={"Fotografa e Videomaker"} />
-                        <ChiSiamo name={"Matteo Sandrini"} jobtitle={"Videomaker e Editor"} />
-                        <ChiSiamo name={"Paolo Guarneri"} jobtitle={"Fotografo e Videomaker"} />
-                    </div>
             </Container>
             <Container ref={blogRef} id="blog" title={"Blog"} deletePaddingX={true}>
                 <ArticleList />

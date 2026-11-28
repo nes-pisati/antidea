@@ -9,6 +9,7 @@ import { PrimeReactProvider, PrimeReactContext } from 'primereact/api';
 import 'primereact/resources/themes/lara-light-indigo/theme.css'; 
 import 'primereact/resources/primereact.min.css'; 
 import Article from './pages/Article';
+import ChiSiamo from './pages/ChiSiamo';
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Route path='/rebels' element={<Project />} />
           <Route path='/project/:projectName' element={<Project />} />
           <Route path='/article/:title' element={<Article />} />
+          <Route path='/chi-siamo' element={<ChiSiamo />} />
         </Routes>
       </BrowserRouter>
     </PrimeReactProvider>
