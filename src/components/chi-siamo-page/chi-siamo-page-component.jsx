@@ -19,6 +19,11 @@ const TEAM = [
     { name: "Paolo Guarneri", jobtitle: "Fotografo e Videomaker" },
 ];
 
+const SOCIAL = [
+    { label: "Instagram", url: "https://www.instagram.com/antidea_film/" },
+    { label: "YouTube", url: "https://www.youtube.com/@antidea_film" },
+];
+
 export default function ChiSiamoPageComponent() {
     const [isFooterVisible, setIsFooterVisible] = useState(false);
 
@@ -44,13 +49,28 @@ export default function ChiSiamoPageComponent() {
                     <TextComponent text={LOREM_SMALL} dimension={"small"} />
                 </div>
             </Container>
-            <Container title={"Il team"}>
-                <div className={Styles.team}>
-                    {TEAM.map(member => (
-                        <ChiSiamo key={member.name} name={member.name} jobtitle={member.jobtitle} />
-                    ))}
+            <div className={Styles.teamRow}>
+                <div className={Styles.teamColumn}>
+                    <Container title={"Il team"}>
+                        <div className={Styles.team}>
+                            {TEAM.map(member => (
+                                <ChiSiamo key={member.name} name={member.name} jobtitle={member.jobtitle} />
+                            ))}
+                        </div>
+                    </Container>
                 </div>
-            </Container>
+                <div className={Styles.socialColumn}>
+                    <Container title="Social">
+                        <div className={Styles.social}>
+                            {SOCIAL.map(social => (
+                                <a key={social.label} className={Styles.socialLink} href={social.url} target="_blank" rel="noopener noreferrer">
+                                    {social.label}
+                                </a>
+                            ))}
+                        </div>
+                    </Container>
+                </div>
+            </div>
             <Container>
                 <Footer />
             </Container>
