@@ -1,7 +1,7 @@
 import React, { forwardRef } from "react";
 import Styles from "./container.module.css"
 
-const Container = forwardRef(({ title, children, color }, ref) => {
+const Container = forwardRef(({ title, children, color, className }, ref) => {
 
     let colorClass;
 
@@ -17,7 +17,7 @@ const Container = forwardRef(({ title, children, color }, ref) => {
     }
 
     return(
-        <div ref={ref} className={Styles.container}>
+        <div ref={ref} className={`${Styles.container} ${className || ""}`}>
             <p className={`${Styles.title} ${colorClass}`}>{title}</p>
             {children}
         </div>

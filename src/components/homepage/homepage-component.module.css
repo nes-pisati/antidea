@@ -1,0 +1,17 @@
+.projectsSection {
+    height: 100vh;
+    height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.projectsSection > p:first-child {
+    flex: 0 0 auto;
+}
+
+@media screen and (max-width: 600px) {
+    .projectsSection {
+        height: auto;
+    }
+}

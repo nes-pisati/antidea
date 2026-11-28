@@ -8,6 +8,7 @@ import Footer from "../reusable/footer/footer-component";
 import ArticleCard from "../reusable/article-card/article-card.component";
 import ArticleList from "../reusable/article-list/article-list-component";
 import { useLocation } from "react-router-dom";
+import Styles from "./homepage-component.module.css";
 
 export default function HomepageComponent() {
 
@@ -53,7 +54,7 @@ export default function HomepageComponent() {
                 Le storie di tutti, a volte nascoste. Sempre.`}
                     dimension={"big"} columns={2} />
             </Container>
-            <Container ref={progettiRef} title={"Progetti"}>
+            <Container ref={progettiRef} title={"Progetti"} className={Styles.projectsSection}>
                 <Projects />
             </Container>
             <Container ref={blogRef} id="blog" title={"Blog"} deletePaddingX={true}>
