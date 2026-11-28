@@ -2,13 +2,14 @@
 
 :root {
   --color-red: #FF0000;
+  --color-bg: #121212;
   --padding-x: 4vw;
   --padding-x-small: 2vw;
 }
 
 body {
   margin: 0;
-  background-color: black;
+  background-color: var(--color-bg);
   color: white;
   font-family: 'Satoshi', sans-serif;
 }
