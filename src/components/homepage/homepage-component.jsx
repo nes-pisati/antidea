@@ -52,9 +52,9 @@ export default function HomepageComponent() {
         <>
             <Hero />
             <Container title={"Ant°dea"}>
-                <TextComponent text={`Un’idea prima dell’idea. Lampo. Intuizione. O un’idea contro l’idea. Contro l’idea consueta, contro il luogo comune. <br>O, ancora, davanti alla dea, senza incertezza di fronte a ogni liturgia, a ogni devozione o convenienza. ANT°DEA racconterà storie (immagini e parole) prima, contro e davanti.
-                <br>Le storie di tutti, a volte nascoste. Sempre.`}
-                    dimension={"big"} />
+                <TextComponent text={`Un’idea prima dell’idea. Lampo. Intuizione. O un’idea contro l’idea. Contro l’idea consueta, contro il luogo comune. O, ancora, davanti alla dea, senza incertezza di fronte a ogni liturgia, a ogni devozione o convenienza. ANT°DEA racconterà storie (immagini e parole) prima, contro e davanti.
+                Le storie di tutti, a volte nascoste. Sempre.`}
+                    dimension={"big"} columns={2} />
             </Container>
             <Container ref={progettiRef} title={"Progetti"}>
                 <Projects />
