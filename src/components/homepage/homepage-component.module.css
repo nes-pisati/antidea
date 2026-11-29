@@ -6,7 +6,7 @@
     flex-direction: column;
 }
 
-.projectsSection > p:first-child {
+.projectsSection > :first-child {
     flex: 0 0 auto;
 }
 

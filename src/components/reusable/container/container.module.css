@@ -2,6 +2,13 @@
     padding: var(--padding-x);
 }
 
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--padding-x-small);
+}
+
 .title {
     font-size: 1.7rem;
     /* color: var(--color-red); */

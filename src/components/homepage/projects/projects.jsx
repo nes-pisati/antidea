@@ -1,19 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Styles from "./projects.module.css"
 import ProjectCard from "../../reusable/project-card/project-card-component";
-import { getProgetti } from "../../../api/wordpress";
 
-export default function Projects() {
-    const [projects, setProjects] = useState([]);
+export default function Projects({ projects = [] }) {
     const [canPrev, setCanPrev] = useState(false);
     const [canNext, setCanNext] = useState(false);
     const trackRef = useRef(null);
-
-    useEffect(() => {
-        getProgetti()
-            .then(setProjects)
-            .catch(err => console.error(err));
-    }, []);
 
     const updateArrows = useCallback(() => {
         const track = trackRef.current;
@@ -23,6 +15,7 @@ export default function Projects() {
     }, []);
 
     useEffect(() => {
+        if (trackRef.current) trackRef.current.scrollTo({ left: 0, behavior: "auto" });
         updateArrows();
         window.addEventListener("resize", updateArrows);
         return () => window.removeEventListener("resize", updateArrows);
