@@ -35,6 +35,10 @@
     gap: 2%;
 }
 
+.projectItem {
+    height: 75vh;
+}
+
 .watch {
     display: flex;
     gap: 7%
@@ -75,6 +79,11 @@
 
     .projects {
         grid-template-columns: 1fr;
+        gap: var(--padding-x-small);
+    }
+
+    .projectItem {
+        height: 50vh;
     }
 
     .videoBtnMobile {
