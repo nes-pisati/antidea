@@ -1,13 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Styles from "./topbar-menu.module.css";
 import Logo from "../../../assets/logo.svg";
+import useMenuItems from "../../../hooks/use-menu-items";
 
 export default function TopbarMenu() {
-    const navigate = useNavigate();
-
-    const handleNavigate = (section) => {
-        navigate("/", { state: { scrollTo: section } });
-    };
+    const items = useMenuItems();
 
     return (
         <div className={Styles.container}>
@@ -15,9 +12,15 @@ export default function TopbarMenu() {
                 <img src={Logo} alt="Logo Antidea" className={Styles.logo} />
             </Link>
             <ul>
-                <li onClick={() => navigate("/chi-siamo")}>Chi siamo</li>
-                <li onClick={() => handleNavigate("progetti")}>Progetti</li>
-                <li onClick={() => handleNavigate("blog")}>Blog</li>
+                {items.map(item => (
+                    <li
+                        key={item.key}
+                        className={item.active ? Styles.active : undefined}
+                        onClick={item.onSelect}
+                    >
+                        {item.label}
+                    </li>
+                ))}
             </ul>
         </div>
     );
