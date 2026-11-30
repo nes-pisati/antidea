@@ -9,9 +9,9 @@ import Gradient from "../reusable/gradient/gradient-component";
 // TODO: sostituire con la fotografia definitiva
 import image from "../../assets/foto-home.png";
 
-const LOREM_BIG = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.`;
+const INTRO_BIG = `Ant°dea nasce nel 2025 a Brescia come collettivo indipendente di documentaristi composto da fotografi e filmmakers professionisti, con l’obiettivo di raccontare storie di valore in Italia e nel mondo.`;
 
-const LOREM_SMALL = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.<br/><br/>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.`;
+const INTRO_SMALL = `Attraverso il linguaggio del documentario, della fotografia e della narrazione visiva, il collettivo promuove consapevolezza e conoscenza, contrastando pregiudizi e convenzioni culturali e sociali. Nel corso degli anni Ant°dea ha sviluppato progetti in diversi contesti internazionali, dando voce a realtà spesso poco raccontate e favorendo uno sguardo autentico e partecipato sul presente.`;
 
 const TEAM = [
     { name: "Chiara Venegoni", jobtitle: "Fotografa e Videomaker" },
@@ -44,9 +44,9 @@ export default function ChiSiamoPageComponent() {
                 </div>
             </div>
             <Container>
-                <TextComponent text={LOREM_BIG} dimension={"big"} />
+                <TextComponent text={INTRO_BIG} dimension={"big"} />
                 <div className={Styles.textWrapper}>
-                    <TextComponent text={LOREM_SMALL} dimension={"small"} />
+                    <TextComponent text={INTRO_SMALL} dimension={"small"} />
                 </div>
             </Container>
             <div className={Styles.teamRow}>
