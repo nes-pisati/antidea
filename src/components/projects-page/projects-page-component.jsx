@@ -33,7 +33,7 @@ export default function ProjectsPageComponent() {
     if (!type) return <Navigate to="/" replace />;
 
     return (
-        <>
+        <div className={Styles.page}>
             <div className={Styles.topbar}>
                 <TopbarMenu />
             </div>
@@ -60,6 +60,6 @@ export default function ProjectsPageComponent() {
                 <Footer />
             </Container>
             <Gradient hide={isFooterVisible} />
-        </>
+        </div>
     );
 }

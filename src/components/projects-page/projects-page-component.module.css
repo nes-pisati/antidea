@@ -1,8 +1,16 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
 .topbar {
     padding: 3%;
 }
 
 .content {
+    flex: 1;
     padding: var(--padding-x);
 }
 

@@ -16,6 +16,9 @@
 .visible {
     opacity: 1;
     transform: none;
+}
+
+.visible .burger {
     pointer-events: auto;
 }
 
@@ -86,14 +89,15 @@
 }
 
 @media (hover: hover) {
-    .root:hover .panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .visible:hover .panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
     .root:hover .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
     .root:hover .burger span:nth-child(2) { opacity: 0; }
     .root:hover .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 }
 
-.root:has(:focus-visible) .panel,
+.visible:has(:focus-visible) .panel,
 .open .panel {
+    pointer-events: auto;
     opacity: 1;
     visibility: visible;
     transform: none;
