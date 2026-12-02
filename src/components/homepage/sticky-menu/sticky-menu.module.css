@@ -1,0 +1,119 @@
+.root {
+    position: fixed;
+    top: 1.5rem;
+    right: var(--padding-x);
+    z-index: 200; /* sopra il gradiente (z-index 100) */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.visible .burger {
+    pointer-events: auto;
+}
+
+/* Burger */
+.burger {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(18, 18, 18, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.burger span {
+    position: absolute;
+    left: 50%;
+    width: 1.1rem;
+    height: 1.5px;
+    margin-left: -0.55rem;
+    background: white;
+    border-radius: 1px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background 0.2s ease;
+}
+
+.burger span:nth-child(1) { top: calc(50% - 6px); }
+.burger span:nth-child(2) { top: 50%; }
+.burger span:nth-child(3) { top: calc(50% + 6px); }
+
+/* Pannello con le sezioni */
+.panel {
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+}
+
+.item {
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 999px;
+    background: rgba(18, 18, 18, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    font: inherit;
+    font-size: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.item:hover,
+.item:focus-visible,
+.active {
+    color: var(--color-red);
+}
+
+@media (hover: hover) {
+    .visible:hover .panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+    .root:hover .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .root:hover .burger span:nth-child(2) { opacity: 0; }
+    .root:hover .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+}
+
+.visible:has(:focus-visible) .panel,
+.open .panel {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+
+.open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.open .burger span:nth-child(2) { opacity: 0; }
+.open .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.burger:hover span {
+    background: var(--color-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root, .panel, .burger span {
+        transition-duration: 0.01s;
+    }
+}

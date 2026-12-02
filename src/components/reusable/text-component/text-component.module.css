@@ -14,9 +14,24 @@
     font-size: 1rem;
 }
 
+/* Testo su due colonne: font più piccolo e interlinea più ampia
+   per mantenere un'altezza simile alla versione a colonna singola */
+.textBig.twoColumns {
+    font-size: 2.4rem;
+    line-height: 1.45;
+    column-count: 2;
+    column-gap: 4rem;
+}
+
 @media screen and (max-width: 600px) {
     .textBig {
         font-size: 1.5rem;
+    }
+
+    .textBig.twoColumns {
+        font-size: 1.5rem;
+        line-height: normal;
+        column-count: 1;
     }
 
     .textMedium{

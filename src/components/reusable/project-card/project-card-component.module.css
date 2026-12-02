@@ -1,6 +1,7 @@
 .cardContainer {
-    grid-template-columns: 1;
-    height: 75vh;
+    height: 100%;
+    width: 100%;
+    container-type: inline-size;
     border-radius: 20px;
     padding: var(--padding-x);
     box-sizing: border-box;
@@ -30,7 +31,8 @@
 }
 
 .title {
-    font-size: 8rem;
+    font-size: clamp(2.5rem, 16cqi, 7rem);
+    overflow-wrap: anywhere;
     margin: 0;
     line-height: 1;
     margin-bottom: 1rem;
@@ -56,18 +58,20 @@
 }
 
 .link {
+    display: block;
+    height: 100%;
     text-decoration: none;
     color: inherit;
 }
 
 @media screen and (max-width: 600px) {
     .cardContainer {
-        height: 50vh;
         padding: var(--padding-x);
+        border-radius: 16px;
     }
 
     .title {
-        font-size: 4rem;
+        font-size: clamp(2.2rem, 15cqi, 4rem);
     }
 
     .description {

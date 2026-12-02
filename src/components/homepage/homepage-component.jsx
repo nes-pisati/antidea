@@ -1,14 +1,18 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useMemo } from "react";
 import Hero from "./hero/hero";
+import StickyMenu from "./sticky-menu/sticky-menu";
 import Container from "../reusable/container/container";
 import TextComponent from "../reusable/text-component/text-component";
 import Gradient from "../reusable/gradient/gradient-component";
 import Projects from "./projects/projects";
-import ChiSiamo from "../reusable/chi-siamo/chi-siamo-component";
+import ProjectsFilter from "./projects/projects-filter";
+import useProgetti from "../../hooks/use-progetti";
+import { getTipologia } from "../../api/project-types";
 import Footer from "../reusable/footer/footer-component";
 import ArticleCard from "../reusable/article-card/article-card.component";
 import ArticleList from "../reusable/article-list/article-list-component";
 import { useLocation } from "react-router-dom";
+import Styles from "./homepage-component.module.css";
 
 export default function HomepageComponent() {
 
@@ -24,7 +28,20 @@ export default function HomepageComponent() {
         return () => observer.disconnect();
     }, []);
 
-    const chiSiamoRef = useRef(null);
+    const { projects, availableTypes } = useProgetti();
+    const [tipologia, setTipologia] = useState("personale");
+
+    useEffect(() => {
+        if (availableTypes.length && !availableTypes.includes(tipologia)) {
+            setTipologia(availableTypes[0]);
+        }
+    }, [availableTypes, tipologia]);
+
+    const filteredProjects = useMemo(
+        () => projects.filter(p => getTipologia(p) === tipologia),
+        [projects, tipologia]
+    );
+
     const progettiRef = useRef(null);
     const blogRef = useRef(null);
 
@@ -34,7 +51,6 @@ export default function HomepageComponent() {
         if (location.state?.scrollTo) {
             const section = location.state.scrollTo;
             const refMap = {
-                "chi-siamo": chiSiamoRef,
                 "progetti": progettiRef,
                 "blog": blogRef,
             };
@@ -50,28 +66,26 @@ export default function HomepageComponent() {
 
     return (
         <>
+            <StickyMenu />
             <Hero />
             <Container title={"Ant°dea"}>
-                <TextComponent text={`Un’idea prima dell’idea. Lampo. Intuizione. O un’idea contro l’idea. Contro l’idea consueta, contro il luogo comune. <br>O, ancora, davanti alla dea, senza incertezza di fronte a ogni liturgia, a ogni devozione o convenienza. ANT°DEA racconterà storie (immagini e parole) prima, contro e davanti.
-                <br>Le storie di tutti, a volte nascoste. Sempre.`}
-                    dimension={"big"} />
+                <TextComponent text={`Un’idea prima dell’idea. Lampo. Intuizione. O un’idea contro l’idea. Contro l’idea consueta, contro il luogo comune. O, ancora, davanti alla dea, senza incertezza di fronte a ogni liturgia, a ogni devozione o convenienza. ANT°DEA racconterà storie (immagini e parole) prima, contro e davanti.
+                Le storie di tutti, a volte nascoste. Sempre.`}
+                    dimension={"big"} columns={2} />
             </Container>
-            <Container ref={progettiRef} title={"Progetti"}>
-                <Projects />
-            </Container>
-            <Container ref={chiSiamoRef} title={"Chi siamo"}>
-                <p> Ant°dea è un collettivo indipendente di documentaristi composto da fotografi e videomaker professionisti,
-                    nato con l’obiettivo di raccontare storie di valore in Italia e nel mondo.
-                    Attraverso il linguaggio del documentario, della fotografia e della narrazione visiva, il collettivo promuove
-                    consapevolezza e conoscenza, contrastando pregiudizi e convenzioni culturali e sociali.
-                    <br></br><br></br>Nel corso degli anni Ant°dea ha sviluppato progetti in diversi contesti internazionali, tra cui Italia,
-                    Olanda, Danimarca, Turchia, Siria, Bangladesh e numerosi Paesi africani, dando voce a realtà spesso poco
-                    raccontate e favorendo uno sguardo autentico e partecipato sul presente.</p>
-                    <div style={{ marginTop: "70px" }}>
-                        <ChiSiamo name={"Chiara Venegoni"} jobtitle={"Fotografa e Videomaker"} />
-                        <ChiSiamo name={"Matteo Sandrini"} jobtitle={"Videomaker e Editor"} />
-                        <ChiSiamo name={"Paolo Guarneri"} jobtitle={"Fotografo e Videomaker"} />
-                    </div>
+            <Container
+                ref={progettiRef}
+                title={"Progetti"}
+                className={Styles.projectsSection}
+                headerRight={
+                    <ProjectsFilter
+                        value={tipologia}
+                        onChange={setTipologia}
+                        availableTypes={availableTypes}
+                    />
+                }
+            >
+                <Projects projects={filteredProjects} />
             </Container>
             <Container ref={blogRef} id="blog" title={"Blog"} deletePaddingX={true}>
                 <ArticleList />

@@ -1,7 +1,7 @@
 import React from "react";
 import Styles from "./text-component.module.css"
 
-export default function TextComponent({ text, dimension }) {
+export default function TextComponent({ text, dimension, columns }) {
 
     let textClass;
 
@@ -25,7 +25,7 @@ export default function TextComponent({ text, dimension }) {
     return (
         <div>
             <div
-                className={textClass}
+                className={columns ? `${textClass} ${Styles.twoColumns}` : textClass}
                 dangerouslySetInnerHTML={{ __html: text ?? "" }}
             />
         </div>

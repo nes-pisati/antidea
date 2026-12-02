@@ -101,13 +101,14 @@ export default function ProjectComponent() {
             <Container title={"Altri progetti"} color={'white'}>
                 <div className={Styles.projects}>
                     {otherProjects.map(project => (
-                        <ProjectCard
-                            key={project.slug}
-                            title={project.title}
-                            description={project.location}
-                            background={project.bgImage}
-                            slug={project.slug}
-                        />
+                        <div key={project.slug} className={Styles.projectItem}>
+                            <ProjectCard
+                                title={project.title}
+                                description={project.location}
+                                background={project.bgImage}
+                                slug={project.slug}
+                            />
+                        </div>
                     ))}
                 </div>
             </Container>

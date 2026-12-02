@@ -1,0 +1,103 @@
+.mainContainer {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.mainContainer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    backdrop-filter: brightness(50%);
+    z-index: 0;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    padding: 3%;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.title {
+    font-size: 3em;
+    font-weight: normal;
+    margin: 0;
+}
+
+.textWrapper {
+    width: 50%;
+    margin-top: 3rem;
+}
+
+.teamRow {
+    display: flex;
+    align-items: flex-start;
+}
+
+.teamColumn {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.socialColumn {
+    flex: 0 0 auto;
+    margin-left: 6em;
+}
+
+.social {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.socialLink {
+    font-size: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.socialLink:hover {
+    color: var(--color-red);
+}
+
+.team {
+    margin-top: 2rem;
+}
+
+@media screen and (max-width: 600px) {
+    .container {
+        padding: 8%;
+    }
+
+    .textWrapper {
+        width: 100%;
+        margin-top: 2rem;
+    }
+
+    .teamRow {
+        flex-direction: column;
+    }
+
+    .socialColumn {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .social {
+        flex-direction: row;
+        gap: 2rem;
+    }
+
+    .socialLink {
+        font-size: 1rem;
+    }
+}

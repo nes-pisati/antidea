@@ -19,8 +19,8 @@ export default function PaypalButton() {
             <Dialog
                 visible={visible}
                 className={Styles.dialog}
-                headerStyle={{ backgroundColor: "black", color: "white" }}
-                contentStyle={{ backgroundColor: "black", color: "white" }}
+                headerStyle={{ backgroundColor: "var(--color-bg)", color: "white" }}
+                contentStyle={{ backgroundColor: "var(--color-bg)", color: "white" }}
                 onHide={() => { if (!visible) return; setVisible(false); }}
                 closable={true}>
                 <div className={Styles.ctaContent}>

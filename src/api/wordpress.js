@@ -14,6 +14,7 @@ function mapProgetto(wp) {
         slug: wp.slug,
         title: wp.title?.rendered || '',
         bgImage: wp._embedded?.['wp:featuredmedia']?.[0]?.source_url || '',
+        tipologia_progetto: acf.tipologia_progetto || null,
         location: acf.luogo || '',
         subtitle: acf.sottotitolo || '',
         maintext: acf.maintext || '',
@@ -41,13 +42,24 @@ function mapEvento(wp) {
     }
 }
 
-export async function getProgetti() {
-    const res = await fetch(
-        `${BASE}/progetti?_fields=id,slug,title,excerpt,acf,_links&per_page=100&acf_format=standard&_embed=wp:featuredmedia`
-    )
-    if (!res.ok) throw new Error('Errore nel caricamento dei progetti')
-    const data = await res.json()
-    return data.map(mapProgetto)
+let progettiPromise = null
+
+export function getProgetti() {
+    if (!progettiPromise) {
+        progettiPromise = fetch(
+            `${BASE}/progetti?_fields=id,slug,title,excerpt,acf,_links&per_page=100&acf_format=standard&_embed=wp:featuredmedia`
+        )
+            .then(res => {
+                if (!res.ok) throw new Error('Errore nel caricamento dei progetti')
+                return res.json()
+            })
+            .then(data => data.map(mapProgetto))
+            .catch(err => {
+                progettiPromise = null
+                throw err
+            })
+    }
+    return progettiPromise
 }
 
 export async function getProgetto(slug) {
